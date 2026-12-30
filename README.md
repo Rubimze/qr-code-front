@@ -1,34 +1,74 @@
-# QR Code Generator - Web Interface
+# QR Code Generator — Front-end
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-Uma interface web simples e responsiva desenvolvida para consumir a **API REST de Geração de QR Codes**. 
+Interface web para consumo da API REST de geração de QR Codes em Java + Spring Boot, com armazenamento das imagens geradas no Amazon S3.
 
-Este projeto atua como o Front-end da aplicação, permitindo que os usuários insiram uma URL ou texto e recebam a imagem do QR Code gerada dinamicamente, que é hospedada em tempo real na nuvem (AWS S3).
+Aplicação online: [https://qrcode-front-rust.vercel.app](https://qrcode-front-rust.vercel.app)
 
-🔗 **Acesse a aplicação online:** [https://qrcode-front-rust.vercel.app]
+## Recursos
 
-## ✨ Funcionalidades
+- Formatação de payloads para **Link**, **Texto**, **Wi-Fi** (`WIFI:T:...`), **WhatsApp** (`https://wa.me/...`) e **E-mail** (`mailto:...`) sobre o contrato único `{ "text": "..." }` da API.
+- Histórico local no navegador (`localStorage`, limitado aos últimos 15 itens) com reaproveitamento instantâneo de conteúdos já gerados.
+- Tema claro e escuro sincronizado com a preferência do sistema ou escolha manual.
+- Download do PNG, cópia da URL pública do S3 e cancelamento de requisições em andamento (`AbortController`).
+- Tratamento do tempo de inicialização (*cold start*) da instância gratuita no Render.
 
-* **Integração Assíncrona:** Consumo da API REST utilizando `fetch` no JavaScript (Vanilla JS).
-* **Design Responsivo:** Interface *Mobile-First* que se adapta a telas de smartphones e desktops.
-* **Feedback Visual:** Indicadores de carregamento ("Gerando...") e tratamento de erros na tela para uma melhor experiência do usuário.
+## Estrutura
 
-## ⚙️ O Motor por trás da Tela (Back-end)
+O projeto utiliza HTML5, CSS organizado em `@layer` e JavaScript nativo com ES Modules, sem etapa de build ou dependências externas:
 
-A inteligência de processamento, geração da matriz do QR Code e o upload automático para a nuvem não acontecem aqui. Todo esse fluxo é gerenciado por uma API construída em **Java 21, Spring Boot e AWS S3**.
+```text
+qr-code-front/
+├── index.html
+├── vercel.json
+├── assets/
+│   └── icons/
+│       └── favicon.svg
+└── src/
+    ├── css/
+    │   ├── reset.css
+    │   ├── tokens.css
+    │   ├── base.css
+    │   ├── layout.css
+    │   └── components.css
+    └── js/
+        ├── main.js
+        ├── config/
+        │   └── api.config.js
+        ├── services/
+        │   ├── history.service.js
+        │   └── qrcode.service.js
+        ├── templates/
+        │   └── qr-templates.js
+        ├── ui/
+        │   ├── history.js
+        │   ├── preview.js
+        │   ├── tabs.js
+        │   ├── theme.js
+        │   └── toast.js
+        └── utils/
+            └── validators.js
+```
 
-👉 **[Clique aqui para ver o repositório do Back-end em Java](https://github.com/Rubimze/qr-code-generator)**
+## Back-end
 
-## 🚀 Como executar localmente
+Repositório da API: [github.com/Rubimze/qr-code-generator](https://github.com/Rubimze/qr-code-generator)
 
-Como este projeto não utiliza frameworks complexos, rodá-lo localmente é extremamente simples:
+- **Endpoint:** `POST /qrcode`
+- **Request:** `{ "text": "https://..." }`
+- **Response:** `{ "url": "https://<bucket>.s3.<region>.amazonaws.com/<uuid>" }`
 
-1. Clone este repositório.
-2. Abra a pasta do projeto.
-3. Dê um duplo clique no arquivo `index.html` para abri-lo no seu navegador padrão.
+## Execução local
 
-> **⚠️ Nota:** Para que a geração funcione localmente, certifique-se de que a URL da API no arquivo `index.html` esteja apontando para o seu servidor na nuvem (Render) ou para o seu `http://localhost:8080` (caso o Back-end Java esteja rodando na sua máquina).
+Por utilizar ES Modules (`<script type="module">`), sirva a pasta a partir de um servidor HTTP estático:
+
+```bash
+python3 -m http.server 3000
+```
+
+- **Apontando para a API em produção (Render):** `http://localhost:3000`
+- **Apontando para o back-end local (`localhost:8080`):** `http://localhost:3000/?api=local`

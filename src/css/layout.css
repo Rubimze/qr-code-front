@@ -1,0 +1,117 @@
+@layer layout {
+  .shell {
+    inline-size: 100%;
+    max-inline-size: var(--shell-max);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-inline: 2px;
+  }
+
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topbar__mark {
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .topbar__title {
+    font-size: 0.925rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .topbar__env {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .workbench {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-workbench);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .workbench {
+      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.9fr);
+      min-block-size: 440px;
+    }
+  }
+
+  .workbench__main {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .workbench__stage {
+    border-block-start: 1px solid var(--border);
+    background-color: var(--bg-stage);
+    background-image: radial-gradient(var(--stage-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 760px) {
+    .workbench__stage {
+      border-block-start: none;
+      border-inline-start: 1px solid var(--border);
+    }
+  }
+
+  .footbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: 2px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footbar a {
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .footbar a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
